@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinuxLab Bab 3 — Platform Latihan &amp; Soalan Situasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <span>&gt;_</span>
+          </div>
+          <div class="brand-text">
+            <h1>LinuxLab <span class="badge-bab">Bab 3</span></h1>
+            <p>Filesystem Management</p>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Tutup menu">✕</button>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <div class="nav-group-label">Menu Utama</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Soalan Latihan</span>
+          <span class="nav-pill" id="navPracticeCount">0</span>
+        </button>
+        <button class="nav-item" data-view="situational">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">Soalan Situasi</span>
+          <span class="nav-pill accent" id="navSituationalCount">0</span>
+        </button>
+        <button class="nav-item" data-view="terminal">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">Makmal Situasi CLI</span>
+          <span class="nav-pill terminal" id="navTerminalCount">0</span>
+        </button>
+        <button class="nav-item" data-view="structured">
+          <span class="nav-icon">✍️</span>
+          <span class="nav-label">Soalan Struktur</span>
+          <span class="nav-pill" id="navStructuredCount">0</span>
+        </button>
+
+        <div class="nav-group-label">Ulang Kaji &amp; Pelaporan</div>
+        <button class="nav-item" data-view="exam">
+          <span class="nav-icon">⏱️</span>
+          <span class="nav-label">Simulasi Kuiz / Ujian</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Nota Pantas &amp; Kad Imbas</span>
+        </button>
+        <button class="nav-item" data-view="report">
+          <span class="nav-icon">🖨️</span>
+          <span class="nav-label">Laporan &amp; Cetak PDF</span>
+          <span class="nav-pill report-pill" id="navReportBadge">PDF</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress">
+          <div class="mini-progress-header">
+            <span>Penguasaan Bab 3</span>
+            <strong id="sidebarMasteryPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarMasteryBar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn-ghost btn-sm" id="themeToggleBtn" title="Tukar tema">
+            <span id="themeIcon">☀️</span> <span id="themeLabel">Mod Cerah</span>
+          </button>
+          <button class="btn-ghost btn-sm danger-hover" id="resetProgressBtn" title="Set semula kemajuan">
+            🔄 Reset
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Buka menu">☰</button>
+          <div>
+            <h2 class="page-title" id="pageTitle">Dashboard Pembelajaran</h2>
+            <p class="page-subtitle" id="pageSubtitle">3.0 Linux Filesystem Management • CLO 2 &amp; CLO 3</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="stat-chip" title="Jumlah soalan telah dijawab">
+            <span class="chip-dot green"></span>
+            <span id="topScoreText">0 / 72 Dijawab</span>
+          </div>
+          <button class="btn btn-print-blue btn-sm" data-goto="report" title="Buka pelaporan untuk cetak">
+            🖨️ Laporan
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <div class="hero-eyebrow">BAB 3 • PENSYARAH: MOHD AZRULNIZAM MOHD KAMARUDIN</div>
+              <h2>Kuasai Linux Filesystem Management Secara Interaktif</h2>
+              <p>
+                Latih diri anda dengan soalan objektif, kajian kes situasi sebenar (KBAT), makmal arahan terminal CLI interaktif, dan soalan struktur berdasarkan keseluruhan 47 slaid nota. Lengkapkan semua soalan untuk menjana dan mencetak laporan penilaian anda.
+              </p>
+              <div class="hero-cta">
+                <button class="btn btn-primary" data-goto="practice">Mula Soalan Latihan</button>
+                <button class="btn btn-accent" data-goto="situational">Cuba Soalan Situasi</button>
+                <button class="btn btn-secondary" data-goto="terminal">Makmal Terminal CLI</button>
+                <button class="btn btn-emerald" data-goto="report">🖨️ Laporan &amp; Cetak</button>
+              </div>
+            </div>
+            <div class="hero-terminal-deco" aria-hidden="true">
+              <div class="term-bar">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="term-title">student@linux:~/FP501</span>
+              </div>
+              <pre class="term-preview"><code><span class="t-prompt">$</span> pwd
+/home/student/FP501
+<span class="t-prompt">$</span> ls -la
+drwxr-xr-x  rekod_polis
+-rw-r--r--  dns3b
+<span class="t-prompt">$</span> cp -i dns3b rekod_polis
+<span class="t-ok">✓ Sedia untuk CLO 2 &amp; CLO 3!</span></code></pre>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue">📝</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Soalan Latihan</span>
+                <strong class="kpi-value" id="kpiPractice">0 / 0</strong>
+                <span class="kpi-sub" id="kpiPracticeAcc">Belum selesai</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon purple">🎯</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Kajian Kes Situasi</span>
+                <strong class="kpi-value" id="kpiSituational">0 / 0</strong>
+                <span class="kpi-sub" id="kpiSituationalAcc">Belum selesai</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon emerald">💻</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Misi Makmal CLI</span>
+                <strong class="kpi-value" id="kpiTerminal">0 / 0</strong>
+                <span class="kpi-sub">Tugasan diselesaikan</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon amber">✍️</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Soalan Struktur</span>
+                <strong class="kpi-value" id="kpiStructured">0 / 0</strong>
+                <span class="kpi-sub">Jawapan disimpan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic Mastery Grid -->
+          <div class="section-header">
+            <div>
+              <h3>Pecahan Topik Bab 3 (Mengikut Slaid)</h3>
+              <p>Klik mana-mana topik untuk terus menjawab latihan berkaitan topik tersebut.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-goto="exam">⏱️ Ambil Simulasi Ujian (20 Soalan)</button>
+          </div>
+          <div class="topic-grid" id="dashboardTopicGrid"></div>
+        </section>
+
+        <!-- VIEW 2: PRACTICE QUESTIONS -->
+        <section class="view" id="view-practice">
+          <div class="toolbar-card">
+            <div class="filter-row">
+              <div class="filter-group">
+                <label for="practiceTopicFilter">Topik:</label>
+                <select id="practiceTopicFilter" class="select-input"></select>
+              </div>
+              <div class="filter-group">
+                <label for="practiceTypeFilter">Jenis:</label>
+                <select id="practiceTypeFilter" class="select-input">
+                  <option value="all">Semua Jenis</option>
+                  <option value="mcq">Aneka Pilihan (MCQ)</option>
+                  <option value="tf">Benar / Salah</option>
+                  <option value="fill">Isi Tempat Kosong</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="practiceStatusFilter">Status:</label>
+                <select id="practiceStatusFilter" class="select-input">
+                  <option value="all">Semua Soalan</option>
+                  <option value="unanswered">Belum Dijawab</option>
+                  <option value="answered">Sudah Dijawab</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="shufflePracticeBtn">🔀 Kocok Soalan</button>
+            </div>
+            <div class="progress-inline">
+              <span id="practiceCounterText">Soalan 1 daripada 1</span>
+              <div class="progress-track sm">
+                <div class="progress-fill" id="practiceProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="practiceContainer" class="question-stage"></div>
+
+          <div class="stage-nav">
+            <button class="btn btn-secondary" id="prevPracticeBtn">← Sebelumnya</button>
+            <div class="question-dots" id="practiceDots"></div>
+            <button class="btn btn-primary" id="nextPracticeBtn">Seterusnya →</button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SITUATIONAL QUESTIONS -->
+        <section class="view" id="view-situational">
+          <div class="info-callout">
+            <div class="callout-icon">🎯</div>
+            <div>
+              <strong>Mod Soalan Situasi &amp; Kajian Kes (CLO 2 &amp; CLO 3)</strong>
+              <p>Setiap soalan membentangkan senario sebenar pentadbir sistem atau pengguna Linux. Analisis situasi, pilih penyelesaian terbaik mengikut nota Bab 3, dan semak rasional jawapan.</p>
+            </div>
+          </div>
+
+          <div class="toolbar-card">
+            <div class="filter-row">
+              <div class="filter-group">
+                <label for="sitTopicFilter">Topik:</label>
+                <select id="sitTopicFilter" class="select-input"></select>
+              </div>
+              <div class="filter-group">
+                <label for="sitDifficultyFilter">Tahap:</label>
+                <select id="sitDifficultyFilter" class="select-input">
+                  <option value="all">Semua Tahap</option>
+                  <option value="Asas">Asas</option>
+                  <option value="Sederhana">Sederhana</option>
+                  <option value="KBAT">KBAT / Analisis</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="sitStatusFilter">Status:</label>
+                <select id="sitStatusFilter" class="select-input">
+                  <option value="all">Semua Situasi</option>
+                  <option value="unanswered">Belum Dijawab</option>
+                  <option value="answered">Sudah Dijawab</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="situationalContainer" class="situational-stage"></div>
+
+          <div class="stage-nav">
+            <button class="btn btn-secondary" id="prevSitBtn">← Situasi Sebelum</button>
+            <span class="stage-indicator" id="sitCounterText">Situasi 1 / 1</span>
+            <button class="btn btn-accent" id="nextSitBtn">Situasi Seterusnya →</button>
+          </div>
+        </section>
+
+        <!-- VIEW 4: INTERACTIVE TERMINAL LAB -->
+        <section class="view" id="view-terminal">
+          <div class="info-callout terminal-callout">
+            <div class="callout-icon">💻</div>
+            <div>
+              <strong>Makmal Situasi Terminal Linux (Amali CLO 2)</strong>
+              <p>Baca tugasan situasi di sebelah kiri, kemudian taipkan arahan Linux yang tepat pada terminal interaktif. Sistem akan menyemak sintaks anda serta memaparkan simulasi output!</p>
+            </div>
+          </div>
+
+          <div class="terminal-layout">
+            <div class="mission-list-panel">
+              <div class="panel-header">
+                <h4>Senarai Misi CLI</h4>
+                <span class="badge-count" id="terminalDoneBadge">0/0</span>
+              </div>
+              <div class="mission-list" id="terminalMissionList"></div>
+            </div>
+
+            <div class="terminal-workspace">
+              <div class="mission-brief-card" id="terminalMissionBrief"></div>
+
+              <div class="terminal-emulator">
+                <div class="term-bar">
+                  <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                  <span class="term-title" id="termWindowTitle">bash — /home/user</span>
+                  <button class="term-clear-btn" id="clearTermBtn">clear</button>
+                </div>
+                <div class="term-output" id="termOutput"></div>
+                <form class="term-input-row" id="termForm" autocomplete="off">
+                  <span class="term-prompt-label" id="termPromptLabel">user@ubuntu:~$</span>
+                  <input type="text" id="termInput" class="term-input" placeholder="Taip arahan Linux di sini dan tekan Enter..." spellcheck="false" />
+                  <button type="submit" class="btn btn-emerald btn-sm">Jalankan ↵</button>
+                </form>
+              </div>
+
+              <div class="terminal-helpers">
+                <button class="btn btn-ghost btn-sm" id="termHintBtn">💡 Tunjuk Petunjuk</button>
+                <div class="spacer"></div>
+                <button class="btn btn-secondary btn-sm" id="prevTermBtn">← Misi Sebelum</button>
+                <button class="btn btn-primary btn-sm" id="nextTermBtn">Misi Seterusnya →</button>
+              </div>
+              <div id="termHintBox" class="hint-box hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: STRUCTURED & ESSAY QUESTIONS -->
+        <section class="view" id="view-structured">
+          <div class="info-callout">
+            <div class="callout-icon">✍️</div>
+            <div>
+              <strong>Soalan Struktur &amp; Esei Situasi (Slaid 11, 23, 47 + KBAT)</strong>
+              <p>Taip jawapan lengkap anda dalam ruang disediakan, kemudian klik <em>Simpan Jawapan</em>. Semua jawapan bertulis anda akan direkodkan ke dalam Laporan Kerja Makmal &amp; Penilaian untuk semakan pensyarah.</p>
+            </div>
+          </div>
+
+          <div class="structured-list" id="structuredContainer"></div>
+        </section>
+
+        <!-- VIEW 6: EXAM SIMULATION -->
+        <section class="view" id="view-exam">
+          <div id="examStartScreen" class="exam-card">
+            <div class="exam-badge">⏱️ SIMULASI PEPERIKSAAN BAB 3</div>
+            <h2>Uji Tahap Kesediaan Anda Sekarang</h2>
+            <p>Gabungan rawak soalan latihan dan soalan situasi merangkumi semua 6 topik dalam Bab 3. Jawab dalam masa yang ditetapkan untuk mendapatkan laporan skor dan analisis topik lemah.</p>
+
+            <div class="exam-config-grid">
+              <div class="config-box">
+                <label for="examCountSelect">Bilangan Soalan</label>
+                <select id="examCountSelect" class="select-input">
+                  <option value="10">10 Soalan (Pantas — 8 minit)</option>
+                  <option value="20" selected>20 Soalan (Standard — 15 minit)</option>
+                  <option value="30">30 Soalan (Lengkap — 25 minit)</option>
+                </select>
+              </div>
+              <div class="config-box">
+                <label for="examMixSelect">Fokus Soalan</label>
+                <select id="examMixSelect" class="select-input">
+                  <option value="mixed" selected>Campuran (Latihan + Situasi)</option>
+                  <option value="situational">Fokus Soalan Situasi Sahaja</option>
+                  <option value="practice">Fokus Soalan Latihan Sahaja</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg" id="startExamBtn">🚀 Mula Simulasi Ujian</button>
+          </div>
+
+          <div id="examActiveScreen" class="hidden">
+            <div class="exam-topbar">
+              <div>
+                <strong id="examProgressText">Soalan 1 / 20</strong>
+                <span class="exam-sub-pill" id="examQuestionSource">Latihan</span>
+              </div>
+              <div class="exam-timer" id="examTimerDisplay">15:00</div>
+              <button class="btn btn-danger btn-sm" id="finishExamEarlyBtn">Tamat &amp; Hantar</button>
+            </div>
+            <div id="examQuestionArea" class="question-stage"></div>
+            <div class="stage-nav">
+              <button class="btn btn-secondary" id="examPrevBtn">← Sebelumnya</button>
+              <div class="question-dots" id="examDots"></div>
+              <button class="btn btn-primary" id="examNextBtn">Seterusnya →</button>
+            </div>
+          </div>
+
+          <div id="examResultScreen" class="hidden"></div>
+        </section>
+
+        <!-- VIEW 7: QUICK NOTES & FLASHCARDS -->
+        <section class="view" id="view-notes">
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-notetab="flashcards">🃏 Kad Imbas Interaktif</button>
+            <button class="tab-btn" data-notetab="cheatsheet">📋 Jadual Ringkasan &amp; Cheatsheet</button>
+          </div>
+
+          <div id="notetab-flashcards" class="notetab-pane active">
+            <div class="flashcard-controls">
+              <select id="flashcardTopicFilter" class="select-input"></select>
+              <span id="flashcardCounter">Kad 1 / 20</span>
+              <button class="btn btn-secondary btn-sm" id="shuffleFlashcardsBtn">🔀 Kocok Kad</button>
+            </div>
+
+            <div class="flashcard-scene">
+              <div class="flashcard" id="flashcardElement" tabindex="0" role="button" aria-label="Klik untuk pusing kad imbas">
+                <div class="flashcard-face flashcard-front">
+                  <span class="fc-tag" id="fcTopicTag">Topik</span>
+                  <h3 id="fcQuestionText">Soalan</h3>
+                  <span class="fc-hint">Klik kad atau tekan Space untuk lihat jawapan</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <span class="fc-tag back-tag" id="fcSlideTag">Rujukan Slaid</span>
+                  <div class="fc-answer" id="fcAnswerText">Jawapan</div>
+                  <span class="fc-hint">Klik semula untuk kembali</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-nav">
+              <button class="btn btn-secondary" id="prevFcBtn">← Kad Sebelum</button>
+              <button class="btn btn-outline" id="flipFcBtn">🔄 Pusing Kad</button>
+              <button class="btn btn-primary" id="nextFcBtn">Kad Seterusnya →</button>
+            </div>
+          </div>
+
+          <div id="notetab-cheatsheet" class="notetab-pane">
+            <div id="cheatsheetContainer" class="cheatsheet-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: FORMAL PRINTABLE REPORT -->
+        <section class="view" id="view-report">
+          <!-- Student Info Input Bar (Hidden on Print) -->
+          <div class="report-profile-card no-print">
+            <div class="report-profile-header">
+              <div>
+                <h3>Maklumat Pelajar (Untuk Cetakan Laporan)</h3>
+                <p>Lengkapkan butiran anda di bawah sebelum mencetak atau menyimpan laporan sebagai PDF.</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="refreshReportTimeBtn">🕒 Kemas Kini Masa</button>
+            </div>
+            <div class="profile-form-grid">
+              <div class="profile-field">
+                <label for="repStudentName">Nama Pelajar</label>
+                <input type="text" id="repStudentName" class="text-input sans-input" placeholder="cth: Ahmad Daniel bin Ismail" />
+              </div>
+              <div class="profile-field">
+                <label for="repStudentMatric">No. Matrik</label>
+                <input type="text" id="repStudentMatric" class="text-input sans-input" placeholder="cth: 10DNS24F1001" />
+              </div>
+              <div class="profile-field">
+                <label for="repStudentClass">Kelas / Seksyen</label>
+                <input type="text" id="repStudentClass" class="text-input sans-input" placeholder="cth: DNS3B" />
+              </div>
+              <div class="profile-field">
+                <label for="repLecturer">Pensyarah</label>
+                <input type="text" id="repLecturer" class="text-input sans-input" placeholder="MOHD AZRULNIZAM MOHD KAMARUDIN" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Bar Matching Reference Screenshot (Hidden on Print) -->
+          <div class="report-action-bar no-print">
+            <p class="report-action-hint">
+              Klik <strong>Cetak / Simpan sebagai PDF</strong> untuk menghantar laporan makmal &amp; penilaian kepada pensyarah.
+            </p>
+            <button class="btn btn-print-blue" id="printReportBtn">
+              🖨️ Cetak / Simpan PDF Laporan Makmal
+            </button>
+          </div>
+
+          <!-- White Printable Paper Sheet -->
+          <div class="report-paper" id="printableReportSheet">
+            <div class="rp-header">
+              <div>
+                <div class="rp-eyebrow">LAPORAN KERJA MAKMAL &amp; PENILAIAN</div>
+                <h1 class="rp-title">3.0 Linux Filesystem Management</h1>
+              </div>
+              <div class="rp-timestamp" id="rpTimestamp">Tarikh Jana: -</div>
+            </div>
+
+            <!-- Student Details Table -->
+            <table class="rp-info-table">
+              <tbody>
+                <tr>
+                  <th style="width:18%">Nama Pelajar</th>
+                  <td style="width:34%" id="rpValName" class="rp-muted">- Belum diisi -</td>
+                  <th style="width:16%">No. Matrik</th>
+                  <td style="width:32%" id="rpValMatric" class="rp-muted">-</td>
+                </tr>
+                <tr>
+                  <th>Kelas / Seksyen</th>
+                  <td id="rpValClass" class="rp-muted">-</td>
+                  <th>Pensyarah</th>
+                  <td id="rpValLecturer">MOHD AZRULNIZAM MOHD KAMARUDIN</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Section A: Ringkasan Pencapaian -->
+            <h2 class="rp-section-title">A. Ringkasan Pencapaian</h2>
+            <table class="rp-data-table">
+              <thead>
+                <tr>
+                  <th style="width:62%">Komponen Penilaian</th>
+                  <th style="width:38%">Status / Skor</th>
+                </tr>
+              </thead>
+              <tbody id="rpSummaryBody"></tbody>
+            </table>
+
+            <!-- Section B: Rekod Pengesahan Pencapaian Topik (Latihan & Situasi) -->
+            <h2 class="rp-section-title">B. Rekod Pengesahan Latihan &amp; Soalan Situasi Mengikut Topik</h2>
+            <table class="rp-data-table">
+              <thead>
+                <tr>
+                  <th style="width:11%">Silibus</th>
+                  <th style="width:37%">Tajuk Topik (CLO 2 &amp; CLO 3)</th>
+                  <th style="width:13%">Status</th>
+                  <th style="width:39%">Bukti / Ringkasan Pelaksanaan</th>
+                </tr>
+              </thead>
+              <tbody id="rpTopicsBody"></tbody>
+            </table>
+
+            <!-- Section C: Rekod Pengesahan Makmal Praktikal CLI -->
+            <h2 class="rp-section-title">C. Rekod Pengesahan Makmal Praktikal Interaktif (CLI)</h2>
+            <table class="rp-data-table">
+              <thead>
+                <tr>
+                  <th style="width:11%">Kod</th>
+                  <th style="width:37%">Tajuk Tugasan Makmal</th>
+                  <th style="width:13%">Status</th>
+                  <th style="width:39%">Bukti / Arahan Dilaksanakan</th>
+                </tr>
+              </thead>
+              <tbody id="rpTerminalBody"></tbody>
+            </table>
+
+            <!-- Section D: Rekod Soalan Struktur & Esei -->
+            <h2 class="rp-section-title">D. Rekod Jawapan Soalan Struktur &amp; Esei (Untuk Semakan Pensyarah)</h2>
+            <table class="rp-data-table">
+              <thead>
+                <tr>
+                  <th style="width:10%">Kod</th>
+                  <th style="width:34%">Soalan Struktur / Situasi</th>
+                  <th style="width:12%">Status</th>
+                  <th style="width:44%">Jawapan Pelajar</th>
+                </tr>
+              </thead>
+              <tbody id="rpStructuredBody"></tbody>
+            </table>
+
+            <!-- Signature Footer -->
+            <div class="rp-signatures">
+              <div class="rp-sig-col">
+                <div class="rp-sig-line"></div>
+                <div class="rp-sig-label">Tandatangan Pelajar</div>
+                <div class="rp-sig-name">Nama: <span id="rpSigStudent">_________________________</span></div>
+              </div>
+              <div class="rp-sig-col">
+                <div class="rp-sig-line"></div>
+                <div class="rp-sig-label">Pengesahan Pensyarah</div>
+                <div class="rp-sig-name">Nama: <span id="rpSigLecturer">MOHD AZRULNIZAM MOHD KAMARUDIN</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
